@@ -1,0 +1,26 @@
+# Security & caching headers (supported natively by Cloudflare Pages and Netlify).
+# Note: strict script-src CSP is intentionally omitted because Astro inlines tiny
+# component scripts and scoped attributes without external JS bundles.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/og-card.png
+  Cache-Control: public, max-age=86400
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/cv/*
+  Cache-Control: public, max-age=3600
